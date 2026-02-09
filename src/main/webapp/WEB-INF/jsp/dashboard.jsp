@@ -7,122 +7,193 @@
 <title>Dashboard</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
-
 <style>
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
 
 body {
 	min-height: 100vh;
-	background: url("https://images.unsplash.com/photo-1523580494863-6f3031224c94") no-repeat center center/cover;
-	font-family: 'Segoe UI', sans-serif;
+	background: linear-gradient(135deg, #f5f5f5 0%, #ffffff 100%);
+	font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
 }
 
-/* dark overlay */
-body::before {
-	content: "";
-	position: fixed;
-	inset: 0;
-	background: rgba(15,23,42,0.65);
-	z-index: -1;
-}
-
-/* ===== NAVBAR ===== */
 .navbar {
-	background: rgba(0,0,0,0.55) !important;
-	backdrop-filter: blur(6px);
+	background: #000000;
+	border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+	padding: 24px 0;
+	box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
 }
 
 .navbar-brand {
-	font-weight: 600;
-	font-size: 18px;
-	color: #fff !important;
+	font-weight: 800;
+	font-size: 22px;
+	color: #ffffff;
+	letter-spacing: -0.04em;
 }
 
-/* ===== MAIN GLASS PANEL ===== */
+.container {
+	max-width: 1400px;
+	margin: 0 auto;
+	padding: 0 40px;
+}
+
 .main-panel {
-	background: rgba(255,255,255,0.12);
-	backdrop-filter: blur(14px);
-	border-radius: 18px;
-	padding: 28px;
-	margin-top: 30px;
-	box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+	background: #ffffff;
+	border: 1px solid rgba(0, 0, 0, 0.08);
+	border-radius: 32px;
+	padding: 56px;
+	margin-top: 56px;
+	box-shadow: 0 20px 60px rgba(0, 0, 0, 0.06), 0 8px 24px rgba(0, 0, 0, 0.04);
 }
 
-/* ===== TITLE ===== */
 .dashboard-title {
-	color: white;
+	color: #000000;
 	text-align: center;
-	font-weight: 700;
-	font-size: 26px;
-	margin-bottom: 25px;
-	letter-spacing: 1px;
+	font-weight: 800;
+	font-size: 42px;
+	margin-bottom: 56px;
+	letter-spacing: -0.05em;
+	line-height: 1.1;
 }
 
-/* ===== ACTION CARDS ===== */
 .card-box {
-	height: 110px;
-	border-radius: 16px;
-	color: white;
+	height: 180px;
+	border-radius: 24px;
+	color: #ffffff;
 	display: flex;
 	flex-direction: column;
 	align-items: center;
 	justify-content: center;
 	cursor: pointer;
-	transition: 0.25s;
+	transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 	text-decoration: none !important;
-	font-weight: 600;
-	font-size: 15px;
-	box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+	font-weight: 700;
+	font-size: 18px;
+	border: 2px solid #000000;
+	background: #000000;
+	box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+	position: relative;
+	overflow: hidden;
 }
 
-.card-box i {
-	font-size: 26px;
-	margin-bottom: 8px;
+.card-box::before {
+	content: '';
+	position: absolute;
+	top: 0;
+	left: -100%;
+	width: 100%;
+	height: 100%;
+	background: rgba(255, 255, 255, 0.1);
+	transition: left 0.5s;
+}
+
+.card-box:hover::before {
+	left: 100%;
+}
+
+.card-box .icon {
+	font-size: 48px;
+	margin-bottom: 16px;
+	position: relative;
+	z-index: 1;
+}
+
+.card-box span:not(.icon) {
+	position: relative;
+	z-index: 1;
 }
 
 .card-box:hover {
-	transform: translateY(-6px) scale(1.03);
-	color: white;
-	filter: brightness(1.08);
+	transform: translateY(-8px) scale(1.02);
+	color: #000000;
+	background: #ffffff;
+	border-color: #000000;
+	box-shadow: 0 16px 48px rgba(0, 0, 0, 0.2);
 }
 
-/* gradients */
-.bg-add { background: linear-gradient(135deg,#16a34a,#22c55e); }
-.bg-view { background: linear-gradient(135deg,#2563eb,#3b82f6); }
-.bg-predict { background: linear-gradient(135deg,#d97706,#f59e0b); }
-.bg-export { background: linear-gradient(135deg,#0f766e,#14b8a6); }
-
-/* ===== STAT CARDS ===== */
 .stat-card {
-	background: white;
-	border-radius: 14px;
-	padding: 18px;
+	background: #ffffff;
+	border: 2px solid #e5e5e5;
+	border-radius: 24px;
+	padding: 36px;
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
-	box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+	box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+	transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.stat-card:hover {
+	transform: translateY(-6px);
+	box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
+	border-color: #000000;
+	background: #fafafa;
 }
 
 .stat-icon {
-	font-size: 26px;
+	font-size: 56px;
+	opacity: 0.9;
 }
 
 .stat-text h4 {
 	margin: 0;
-	font-size: 13px;
-	color: #64748b;
+	font-size: 12px;
+	color: #666666;
+	font-weight: 700;
+	margin-bottom: 10px;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
 }
 
 .stat-text h2 {
 	margin: 0;
-	font-weight: 700;
-	font-size: 22px;
+	font-weight: 800;
+	font-size: 42px;
+	color: #000000;
+	letter-spacing: -0.05em;
+	line-height: 1;
 }
 
-/* spacing fix */
-.container {
-	max-width: 1000px;
+.text-end {
+	text-align: right;
+}
+
+.row {
+	display: flex;
+	flex-wrap: wrap;
+	margin: 0 -20px;
+}
+
+.g-4 > * {
+	padding: 0 20px;
+}
+
+.g-3 > * {
+	padding: 0 20px;
+}
+
+.col-md-4, .col-md-6 {
+	flex: 0 0 auto;
+	width: 100%;
+	margin-bottom: 32px;
+}
+
+@media (min-width: 768px) {
+	.col-md-4 {
+		width: 33.333333%;
+		margin-bottom: 32px;
+	}
+	.col-md-6 {
+		width: 50%;
+		margin-bottom: 32px;
+	}
+}
+
+.mb-4 {
+	margin-bottom: 40px;
 }
 
 </style>
@@ -130,8 +201,8 @@ body::before {
 
 <body>
 
-<nav class="navbar navbar-dark">
-	<div class="container-fluid">
+<nav class="navbar">
+	<div class="container">
 		<span class="navbar-brand">
 			Smart Student Management & Prediction
 		</span>
@@ -150,30 +221,30 @@ body::before {
 		<div class="row g-4 mb-4">
 
 			<div class="col-md-6">
-				<a href="addStudent" class="card-box bg-add">
-					<i class="fas fa-user-plus"></i>
-					Add Student
+				<a href="addStudent" class="card-box">
+					<span class="icon">➕</span>
+					<span>Add Student</span>
 				</a>
 			</div>
 
 			<div class="col-md-6">
-				<a href="viewStudents" class="card-box bg-view">
-					<i class="fas fa-users"></i>
-					View Students
+				<a href="viewStudents" class="card-box">
+					<span class="icon">👥</span>
+					<span>View Students</span>
 				</a>
 			</div>
 
 			<div class="col-md-6">
-				<a href="prediction" class="card-box bg-predict">
-					<i class="fas fa-chart-line"></i>
-					Reports
+				<a href="prediction" class="card-box">
+					<span class="icon">📊</span>
+					<span>Reports</span>
 				</a>
 			</div>
 
 			<div class="col-md-6">
-				<a href="exportStudents" class="card-box bg-export">
-					<i class="fas fa-file-csv"></i>
-					Export CSV
+				<a href="exportStudents" class="card-box">
+					<span class="icon">📥</span>
+					<span>Export CSV</span>
 				</a>
 			</div>
 
@@ -184,7 +255,7 @@ body::before {
 
 			<div class="col-md-4">
 				<div class="stat-card">
-					<i class="fas fa-user-graduate stat-icon text-primary"></i>
+					<span class="stat-icon">🎓</span>
 					<div class="stat-text text-end">
 						<h4>Total Students</h4>
 						<h2>${totalStudents}</h2>
@@ -194,7 +265,7 @@ body::before {
 
 			<div class="col-md-4">
 				<div class="stat-card">
-					<i class="fas fa-triangle-exclamation stat-icon text-warning"></i>
+					<span class="stat-icon">⚠️</span>
 					<div class="stat-text text-end">
 						<h4>At Risk</h4>
 						<h2>${atRiskStudents}</h2>
@@ -204,7 +275,7 @@ body::before {
 
 			<div class="col-md-4">
 				<div class="stat-card">
-					<i class="fas fa-calendar-xmark stat-icon text-danger"></i>
+					<span class="stat-icon">📅</span>
 					<div class="stat-text text-end">
 						<h4>Low Attendance</h4>
 						<h2>${lowAttendanceStudents}</h2>

@@ -1,5 +1,5 @@
 <%@ page contentType="text/html; charset=UTF-8" %>
-<%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
+<%@ taglib uri="jakarta.tags.core" prefix="c" %>
 
 <!DOCTYPE html>
 <html>
@@ -8,65 +8,191 @@
 <title>Prediction Report</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
-
 <style>
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
 
-/* ===== BACKGROUND ===== */
 body {
 	min-height: 100vh;
-	background: url("https://images.unsplash.com/photo-1523580494863-6f3031224c94") no-repeat center center/cover;
-	font-family: 'Segoe UI', sans-serif;
+	background: linear-gradient(135deg, #f5f5f5 0%, #ffffff 100%);
+	font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
 }
 
-body::before {
-	content: "";
-	position: fixed;
-	inset: 0;
-	background: rgba(15,23,42,0.65);
-	z-index: -1;
-}
-
-/* ===== NAVBAR ===== */
 .navbar {
-	background: rgba(0,0,0,0.55) !important;
-	backdrop-filter: blur(6px);
+	background: #000000 !important;
+	border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+	padding: 24px 0;
+	box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
 }
 
-/* ===== GLASS CARD ===== */
+.navbar-brand {
+	color: #ffffff;
+	font-weight: 800;
+	font-size: 22px;
+	letter-spacing: -0.04em;
+}
+
+.container-fluid {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	padding: 0 40px;
+	max-width: 1400px;
+	margin: 0 auto;
+}
+
 .glass-card {
-	background: rgba(255,255,255,0.15);
-	backdrop-filter: blur(16px);
-	border-radius: 18px;
-	box-shadow: 0 10px 30px rgba(0,0,0,0.25);
-	padding: 24px;
-	color: white;
+	background: #ffffff;
+	border: 1px solid rgba(0, 0, 0, 0.08);
+	border-radius: 32px;
+	box-shadow: 0 20px 60px rgba(0, 0, 0, 0.06), 0 8px 24px rgba(0, 0, 0, 0.04);
+	padding: 48px;
+	color: #000000;
 }
 
-/* ===== TABLE ===== */
 .table {
-	color: white;
+	color: #000000;
+	width: 100%;
+	border-collapse: separate;
+	border-spacing: 0;
 }
 
 .table thead {
-	background: rgba(220,38,38,0.85);
+	background: #000000;
 }
 
-.table td, .table th {
-	border-color: rgba(255,255,255,0.15);
+.table th {
+	border: none;
+	font-size: 11px;
+	font-weight: 800;
+	padding: 20px 24px;
+	text-align: left;
+	color: #ffffff;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+}
+
+.table th:first-child {
+	border-radius: 16px 0 0 0;
+}
+
+.table th:last-child {
+	border-radius: 0 16px 0 0;
+}
+
+.table td {
+	border-bottom: 1px solid #e5e5e5;
+	font-size: 15px;
+	padding: 20px 24px;
+	color: #000000;
+	font-weight: 500;
 }
 
 .table tbody tr:hover {
-	background: rgba(255,255,255,0.08);
+	background: #fafafa;
+	transform: scale(1.01);
+	transition: all 0.2s;
 }
 
-/* ===== BADGE ===== */
+.table tbody tr:last-child td {
+	border-bottom: none;
+}
+
+.badge {
+	display: inline-block;
+	padding: 8px 16px;
+	border-radius: 12px;
+	font-size: 11px;
+	font-weight: 700;
+	border: 2px solid #000000;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+}
+
 .badge-risk {
-	background: #dc2626;
-	font-size: 12px;
-	padding: 6px 10px;
-	border-radius: 8px;
+	background: #000000;
+	border-color: #000000;
+	color: #ffffff;
+}
+
+.alert {
+	padding: 28px 32px;
+	border-radius: 16px;
+	font-size: 16px;
+	border: 2px solid #000000;
+	font-weight: 600;
+	background: #ffffff;
+}
+
+.alert-success {
+	border-color: #000000;
+	color: #000000;
+}
+
+.btn-light {
+	background: #ffffff;
+	color: #000000;
+	border: 2px solid #ffffff;
+	border-radius: 12px;
+	padding: 12px 24px;
+	font-size: 14px;
+	font-weight: 600;
+	text-decoration: none;
+	transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+	font-family: inherit;
+	letter-spacing: -0.01em;
+}
+
+.btn-light:hover {
+	background: rgba(255, 255, 255, 0.1);
+	color: #ffffff;
+	transform: translateY(-2px);
+}
+
+.btn-sm {
+	font-size: 14px;
+	padding: 12px 24px;
+}
+
+.container {
+	max-width: 1400px;
+	margin: 0 auto;
+	padding: 0 40px;
+}
+
+.mt-4 {
+	margin-top: 48px;
+}
+
+.mb-4 {
+	margin-bottom: 48px;
+}
+
+.mt-3 {
+	margin-top: 32px;
+}
+
+.text-center {
+	text-align: center;
+}
+
+h4 {
+	font-size: 32px;
+	font-weight: 800;
+	color: #000000;
+	letter-spacing: -0.05em;
+	line-height: 1.2;
+}
+
+.table-responsive {
+	overflow-x: auto;
+	-webkit-overflow-scrolling: touch;
+	border-radius: 16px;
+	border: 1px solid rgba(0, 0, 0, 0.08);
+	box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
 }
 
 </style>
@@ -74,16 +200,14 @@ body::before {
 
 <body>
 
-<!-- NAVBAR -->
-<nav class="navbar navbar-dark">
+<nav class="navbar">
 	<div class="container-fluid">
 		<span class="navbar-brand">
-			<i class="fa-solid fa-triangle-exclamation"></i>
-			Prediction Report
+			⚠️ Prediction Report
 		</span>
 
 		<a href="dashboard" class="btn btn-light btn-sm">
-			<i class="fa fa-arrow-left"></i> Dashboard
+			← Dashboard
 		</a>
 	</div>
 </nav>

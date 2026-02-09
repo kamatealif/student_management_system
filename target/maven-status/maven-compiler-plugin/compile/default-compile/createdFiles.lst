@@ -1,6 +1,6 @@
 com/nt/AlertController.class
 com/nt/LoginController.class
 com/nt/StudentController.class
-com/nt/Dao/StudentDao.class
 com/nt/entity/Student.class
+com/nt/Dao/StudentDao.class
 com/nt/PredictionController.class

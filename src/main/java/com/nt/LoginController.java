@@ -14,8 +14,8 @@ public class LoginController {
 
 	@PostMapping("/doLogin")
 	public String doLogin(
-			@RequestParam String username,
-			@RequestParam String password,
+			@RequestParam("username") String username,
+			@RequestParam("password") String password,
 			Model model) {
 
 		

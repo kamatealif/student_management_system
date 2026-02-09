@@ -1,133 +1,262 @@
 <%@ page contentType="text/html; charset=UTF-8" %>
-<%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
+<%@ taglib uri="jakarta.tags.core" prefix="c" %>
 
 <!DOCTYPE html>
 <html>
 <head>
 <meta charset="UTF-8">
 <title>Send Alerts</title>
-
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 
 <style>
-body {
-    background: #f4f7fb;
-    font-family: 'Segoe UI', sans-serif;
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
 }
 
-/* Navbar */
+body {
+	background: linear-gradient(135deg, #f5f5f5 0%, #ffffff 100%);
+	font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+	min-height: 100vh;
+}
+
 .navbar {
-    background: #1e3c72 !important;
-    padding: 8px 16px;
+	background: #000000 !important;
+	border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+	padding: 24px 0;
+	box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
 }
 
 .navbar-brand {
-    font-size: 15px;
-    font-weight: 600;
+	font-size: 22px;
+	font-weight: 800;
+	color: #ffffff;
+	letter-spacing: -0.04em;
 }
 
-/* Card */
+.container-fluid {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	padding: 0 40px;
+	max-width: 1400px;
+	margin: 0 auto;
+}
+
 .card {
-    margin-top: 18px;
-    border-radius: 10px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+	margin-top: 48px;
+	border-radius: 32px;
+	border: 1px solid rgba(0, 0, 0, 0.08);
+	box-shadow: 0 20px 60px rgba(0, 0, 0, 0.06), 0 8px 24px rgba(0, 0, 0, 0.04);
+	background: #ffffff;
+	overflow: hidden;
 }
 
-/* Table */
+.card-body {
+	padding: 48px;
+}
+
+.table {
+	width: 100%;
+	border-collapse: separate;
+	border-spacing: 0;
+	color: #000000;
+}
+
+.table-bordered {
+	border: 1px solid rgba(0, 0, 0, 0.08);
+	border-radius: 16px;
+	overflow: hidden;
+	box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+}
+
+.table-bordered th,
+.table-bordered td {
+	border: 1px solid #e5e5e5;
+}
+
+.table-bordered th {
+	border-bottom: 2px solid #000000;
+	background: #000000;
+}
+
+.table-hover tbody tr:hover {
+	background: #fafafa;
+	transform: scale(1.01);
+	transition: all 0.2s;
+}
+
 th {
-    background: #1a202c;
-    color: white;
-    font-size: 13px;
-    text-align: center;
+	background: #000000;
+	color: #ffffff;
+	font-size: 11px;
+	text-align: left;
+	font-weight: 800;
+	padding: 20px 24px;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
 }
 
 td {
-    font-size: 13px;
-    text-align: center;
-    vertical-align: middle;
+	font-size: 15px;
+	text-align: left;
+	vertical-align: middle;
+	padding: 20px 24px;
+	color: #000000;
+	font-weight: 500;
 }
 
-/* Button small */
-.btn-sm {
-    padding: 4px 10px;
-    font-size: 12px;
+.table tbody tr:last-child td {
+	border-bottom: none;
 }
+
+.btn-sm {
+	padding: 14px 28px;
+	font-size: 14px;
+	font-weight: 700;
+	border-radius: 16px;
+	text-decoration: none;
+	display: inline-block;
+	transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+	border: 2px solid;
+	cursor: pointer;
+	font-family: inherit;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+}
+
+.btn-danger {
+	background: #000000;
+	color: #ffffff;
+	border-color: #000000;
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.btn-danger:hover {
+	background: #1a1a1a;
+	border-color: #1a1a1a;
+	color: #ffffff;
+	transform: translateY(-2px);
+	box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+
+.btn-light {
+	background: #ffffff;
+	color: #000000;
+	border: 2px solid #ffffff;
+	border-radius: 12px;
+	padding: 12px 24px;
+	font-size: 14px;
+	font-weight: 600;
+	text-decoration: none;
+	transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+	font-family: inherit;
+	letter-spacing: -0.01em;
+}
+
+.btn-light:hover {
+	background: rgba(255, 255, 255, 0.1);
+	color: #ffffff;
+	transform: translateY(-2px);
+}
+
+.container {
+	max-width: 1400px;
+	margin: 0 auto;
+	padding: 0 40px;
+}
+
+.text-center {
+	text-align: center;
+}
+
+.text-success {
+	color: #000000;
+	font-weight: 600;
+}
+
+.fw-semibold {
+	font-weight: 700;
+}
+
+.mb-0 {
+	margin-bottom: 0;
+}
+
 </style>
 </head>
 
 <body>
 
-<!-- 🔵 NAVBAR -->
-<nav class="navbar navbar-dark">
-    <div class="container-fluid">
-        <span class="navbar-brand">
-            🚨 Send Alerts — At Risk Students
-        </span>
+<nav class="navbar">
+	<div class="container-fluid">
+		<span class="navbar-brand">
+			🚨 Send Alerts — At Risk Students
+		</span>
 
-        <a href="dashboard" class="btn btn-light btn-sm">
-            Dashboard
-        </a>
-    </div>
+		<a href="dashboard" class="btn btn-light btn-sm">
+			Dashboard
+		</a>
+	</div>
 </nav>
 
 <div class="container">
 
-    <div class="card">
-        <div class="card-body">
+	<div class="card">
+		<div class="card-body">
 
-            <table class="table table-bordered table-hover mb-0">
-                <thead>
-                    <tr>
-                        <th>Roll No</th>
-                        <th>Name</th>
-                        <th>Department</th>
-                        <th>Attendance</th>
-                        <th>Marks</th>
-                        <th>Action</th>
-                    </tr>
-                </thead>
+			<table class="table table-bordered table-hover mb-0">
+				<thead>
+					<tr>
+						<th>Roll No</th>
+						<th>Name</th>
+						<th>Department</th>
+						<th>Attendance</th>
+						<th>Marks</th>
+						<th>Action</th>
+					</tr>
+				</thead>
 
-                <tbody>
+				<tbody>
 
-                <c:forEach var="s" items="${alertsList}">
-                    <tr>
-                        <td>${s.rollNo}</td>
-                        <td>${s.name}</td>
-                        <td>${s.department}</td>
-                        <td>${s.attendance}%</td>
-                        <td>${s.marks}</td>
+				<c:forEach var="s" items="${alertsList}">
+					<tr>
+						<td>${s.rollNo}</td>
+						<td>${s.name}</td>
+						<td>${s.department}</td>
+						<td>${s.attendance}%</td>
+						<td>${s.marks}</td>
 
-                        <!-- ✅ Send Alert Button -->
-                        <td>
-                            <a href="sendAlert?rollNo=${s.rollNo}"
-                               class="btn btn-danger btn-sm"
-                               onclick="return confirmSend('${s.name}')">
-                                Send Alert
-                            </a>
-                        </td>
-                    </tr>
-                </c:forEach>
+						<td>
+							<a href="sendAlert?rollNo=${s.rollNo}"
+							   class="btn btn-danger btn-sm"
+							   onclick="return confirmSend('${s.name}')">
+								Send Alert
+							</a>
+						</td>
+					</tr>
+				</c:forEach>
 
-                <c:if test="${empty alertsList}">
-                    <tr>
-                        <td colspan="6" class="text-center text-success fw-semibold">
-                            ✅ No at-risk students — No alerts required
-                        </td>
-                    </tr>
-                </c:if>
+				<c:if test="${empty alertsList}">
+					<tr>
+						<td colspan="6" class="text-center text-success fw-semibold">
+							✅ No at-risk students — No alerts required
+						</td>
+					</tr>
+				</c:if>
 
-                </tbody>
-            </table>
+				</tbody>
+			</table>
 
-        </div>
-    </div>
+		</div>
+	</div>
 
 </div>
 
-<!-- Confirm Script -->
 <script>
 function confirmSend(name) {
-    return confirm("Send WhatsApp alert to " + name + " ?");
+	return confirm("Send WhatsApp alert to " + name + " ?");
 }
 </script>
 
